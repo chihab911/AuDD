@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soudjoud 💖</title>
+
+<style>
+body{
+margin:0;
+background:black;
+color:white;
+font-family:Tahoma;
+overflow:hidden;
+text-align:center;
+}
+
+/* scenes */
+.scene{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+opacity:0;
+transition:1s;
+}
+.active{opacity:1}
+
+/* text */
+h1{
+font-size:40px;
+opacity:0;
+transform:scale(0.8);
+transition:1s;
+}
+.show{
+opacity:1;
+transform:scale(1);
+text-shadow:0 0 30px #ff4b7d;
+}
+
+p{
+max-width:80%;
+font-size:20px;
+line-height:1.8;
+}
+
+/* button */
+.btn{
+margin-top:30px;
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:#ff4b7d;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+/* hearts */
+.heart{
+position:absolute;
+animation:float 6s linear;
+}
+@keyframes float{
+0%{transform:translateY(100vh);opacity:1}
+100%{transform:translateY(-10vh);opacity:0}
+}
+
+/* confetti */
+.confetti{
+position:absolute;
+width:8px;
+height:8px;
+background:white;
+animation:fall 3s linear;
+}
+@keyframes fall{
+0%{transform:translateY(-10vh)}
+100%{transform:translateY(100vh)}
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- Scene 1 -->
+<div class="scene active" id="s1">
+<p id="text1"></p>
+<button class="btn" onclick="next()">Continue</button>
+</div>
+
+<!-- Scene 2 -->
+<div class="scene" id="s2">
+<p id="text2"></p>
+<button class="btn" onclick="next()">Continue</button>
+</div>
+
+<!-- Scene 3 Name -->
+<div class="scene" id="s3">
+<h1 id="name">Soudjoud</h1>
+<button class="btn" onclick="next()">Continue</button>
+</div>
+
+<!-- Scene 4 -->
+<div class="scene" id="s4">
+<p id="text3"></p>
+<button class="btn" onclick="next()">Continue</button>
+</div>
+
+<!-- Final -->
+<div class="scene" id="s5">
+<h1>💖</h1>
+<p>Tu es mon histoire…<br>et ma plus belle victoire 👑</p>
+</div>
+
+<audio id="music">
+<source src="https://cdn.pixabay.com/audio/2023/03/27/audio_5f9a0b0f2d.mp3">
+</audio>
+
+<script>
+
+let i=1;
+
+// next scene
+function next(){
+document.getElementById("s"+i).classList.remove("active");
+i++;
+document.getElementById("s"+i).classList.add("active");
+
+if(i==3){
+setTimeout(()=>name.classList.add("show"),300);
+}
+
+if(i==5){
+confetti();
+}
+}
+
+// typewriter
+function type(el,text,delay=40){
+let j=0;
+setTimeout(()=>{
+let int=setInterval(()=>{
+el.innerHTML+=text[j];
+j++;
+if(j>=text.length) clearInterval(int);
+},delay);
+},500);
+}
+
+// texts
+type(text1,"Tout a commencé le jour où je t’ai vue...");
+setTimeout(()=>type(text2,"Depuis ce moment… tout a changé dans ma vie 💖"),2000);
+setTimeout(()=>type(text3,"Avec toi… chaque instant devient magique ✨"),4000);
+
+// music start on click
+document.body.addEventListener("click",()=>{
+music.play();
+},{once:true});
+
+// hearts
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(15+Math.random()*25)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},300);
+
+// confetti
+function confetti(){
+for(let i=0;i<100;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+c.style.background="hsl("+Math.random()*360+",100%,70%)";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),3000);
+}
+}
+
+</script>
+
+</body>
+  </html>
